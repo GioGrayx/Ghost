@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YouTube Automation</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="page">
+        <header class="masthead">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 8.4v7.2c0 .4.4.6.8.4l5.6-3.6c.3-.2.3-.6 0-.8l-5.6-3.6c-.4-.2-.8 0-.8.4Z"/></svg>
+                </span>
+                <div>
+                    <h1>YouTube Automation</h1>
+                    <p class="muted">Drop videos in the inbox — they get metadata, a slot and a publish time.</p>
+                </div>
+            </div>
+            <div class="masthead-actions">
+                <div id="channel" class="channel"></div>
+                <button id="connect" class="button button-primary" type="button" data-action="connect">Connect channel</button>
+            </div>
+        </header>
+
+        <div id="banner" class="banner" hidden></div>
+
+        <section id="stats" class="stats" aria-label="Queue summary"></section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <div>
+                    <h2>Queue</h2>
+                    <p class="muted small" id="inbox-path"></p>
+                </div>
+                <button id="scan" class="button" type="button" data-action="scan">Scan inbox</button>
+            </div>
+            <div id="queue"></div>
+        </section>
+
+        <div class="columns">
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Activity</h2>
+                </div>
+                <ol id="log" class="log"></ol>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Publishing calendar</h2>
+                </div>
+                <form id="settings" class="settings">
+                    <fieldset class="fieldset">
+                        <legend>Publishing days</legend>
+                        <div id="days" class="days"></div>
+                    </fieldset>
+                    <label class="field">
+                        <span>Publish at</span>
+                        <select id="slot-hour"></select>
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="auto-schedule">
+                        <span>Give every new video the next free slot</span>
+                    </label>
+                    <p class="muted small" id="next-slot"></p>
+                    <button class="button button-primary" type="submit">Save calendar</button>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <dialog id="editor" class="editor">
+        <form id="editor-form" class="editor-form">
+            <div class="editor-head">
+                <h2>Video details</h2>
+                <p class="muted small" id="editor-file"></p>
+            </div>
+
+            <label class="field">
+                <span>Title</span>
+                <input id="editor-title" type="text" maxlength="100" required>
+            </label>
+
+            <label class="field">
+                <span>Description <em class="muted" id="editor-count"></em></span>
+                <textarea id="editor-description" rows="7" maxlength="5000"></textarea>
+            </label>
+
+            <label class="field">
+                <span>Tags, comma separated</span>
+                <input id="editor-tags" type="text">
+            </label>
+
+            <div class="editor-grid">
+                <label class="field">
+                    <span>Visibility when uploaded now</span>
+                    <select id="editor-privacy">
+                        <option value="public">Public</option>
+                        <option value="unlisted">Unlisted</option>
+                        <option value="private">Private</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Publish at</span>
+                    <input id="editor-publish" type="datetime-local">
+                </label>
+            </div>
+
+            <label class="switch">
+                <input id="editor-kids" type="checkbox">
+                <span>Made for kids</span>
+            </label>
+
+            <p class="muted small">Scheduled videos upload publicly at their publish time. Clear the date to keep the video in the queue.</p>
+
+            <div class="editor-actions">
+                <button class="button" type="button" data-action="cancel-edit">Cancel</button>
+                <button class="button button-primary" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+</body>
+</html>
