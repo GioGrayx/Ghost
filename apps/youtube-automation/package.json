@@ -1,0 +1,16 @@
+{
+  "name": "@tryghost/youtube-automation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Operator console that turns a drop folder of videos into a scheduled, auto-published YouTube channel",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
